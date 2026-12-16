@@ -4,10 +4,123 @@ import { Calendar, User, ArrowRight, Share2, Clock, Check, AlertCircle } from 'l
 import { BlogPost } from './BlogPostDetail';
 import emailjs from '@emailjs/browser';
 
+const winePairings = [
+    {
+        title: "Sparkling & Champagne",
+        intro: "Bubbles do more than open the evening. Their freshness cuts through salt, smoke and butter, which makes them a natural partner for our starters.",
+        wines: [
+            { name: "La Fornarina Valdobbiadene Prosecco DOCG", region: "Veneto, Italy", pairing: "Dry and restrained, with citrus, pear and nuts. Pour it with our Mixed Platter for Two: the fine bubbles refresh the palate between tiger prawns, skewers and BBQ ribs." },
+            { name: "La Fornarina Prosecco Rosé", region: "Veneto, Italy", pairing: "Strawberry and cherry perfume with bright citrus. Lovely with the Tomato Mozzarella Salad, where the red fruit meets sweet tomato and aged balsamic." },
+            { name: "Baron Albert L’Universelle Champagne", region: "France", pairing: "Bright, light and made for an aperitif. Its freshness lifts our oak-smoked salmon and stands up to the capers and creamy horseradish." },
+            { name: "Exton Park Reserve Blend Brut", region: "Hampshire, England", pairing: "Our local sparkling wine, with savoury brioche, baked apple and a mineral edge. Try it with Pan Fried Sea Scallops and grilled asparagus." },
+            { name: "Bollinger Special Cuvée Champagne", region: "France", pairing: "Structured and long, with pear, brioche and spice. It has the depth for Steak Tartar, balancing the rich fillet, shallots and truffle oil." },
+            { name: "Laurent-Perrier Cuvée Rosé Champagne", region: "France", pairing: "A Pinot Noir champagne full of ripe red fruit. Serve it with a rare Charred Tenderloin for a celebration: delicate enough for the lean fillet, with fruit to match the char." },
+        ]
+    },
+    {
+        title: "White Wines",
+        intro: "White wine belongs in a steakhouse too, especially alongside our seafood, chicken and vegetable dishes.",
+        wines: [
+            { name: "Bruno Andreu Viognier", region: "Languedoc", pairing: "Apricot, citrus and tropical fruit. That generous fruit cools the chilli in our Spicy Fusion Chicken and complements its fresh coriander." },
+            { name: "Domaine La Barbotaine Sancerre", region: "Loire", pairing: "Fine, complex and delicately mineral. A classic match for Pan Fried Sea Bass with baby spinach and lime butter sauce." },
+            { name: "Denis Race Chablis", region: "Burgundy", pairing: "Zesty lemon, honeyed apple and flinty minerality. It sharpens the sweetness of Pan Fried Sea Scallops and cuts cleanly through the lime butter." },
+            { name: "Vivolo di Sasso Pinot Grigio", region: "Veneto, Italy", pairing: "Stone fruit and white flowers in an easy, gentle style. It lets Grilled Calamari with rosemary and cherry tomato salsa do the talking." },
+            { name: "Santa Alba Chardonnay", region: "Curico, Chile", pairing: "Round, with peach and orchard fruit. Just right for Grilled Breast of Chicken in white wine and mushroom sauce." },
+            { name: "Pluma Alvarinho", region: "Vinho Verde, Portugal", pairing: "Peach and nectarine with brisk, lemony zest. That zing is made for garlic and chilli Jumbo Tiger Prawns." },
+            { name: "Neptune Point Sauvignon Blanc", region: "Marlborough, New Zealand", pairing: "Bell pepper, herbs, lemon and asparagus. The green notes echo our Roasted Vegetable Stack with artichoke, courgette, asparagus and basil." },
+        ]
+    },
+    {
+        title: "Rosé Wines",
+        intro: "Fresh enough for fish and fruity enough for the grill, rosé is the easy answer when the table is ordering a bit of everything.",
+        wines: [
+            { name: "Crazy Tropez", region: "Méditerranée, France", pairing: "Crushed bramble fruit and cranberry with a hint of sweetness. A great foil for sticky BBQ Spare Ribs." },
+            { name: "Minuty Prestige Rosé", region: "Provence, France", pairing: "White peach and pink grapefruit with a silky palate. Pair it with Pan Fried Salmon, where the citrus picks up the lime butter sauce." },
+        ]
+    },
+    {
+        title: "Argentinian Malbec",
+        intro: "Steak and Malbec is a partnership for good reason: dark, ripe fruit and warm spice flatter the char on grilled beef. We list five, each with its own character.",
+        wines: [
+            { name: "Despacito Malbec", region: "Mendoza", pairing: "Unoaked and bright, with plum, blackberry and a hint of spice. Its fresh fruit suits the honest, beefy flavour of our Char-Grilled Rump." },
+            { name: "Los Haroldos Chacabuco Malbec", region: "Mendoza", pairing: "Plum, damson and black cherry with a soft texture. Available by the glass, it is our go-to for a Char-Grilled Sirloin." },
+            { name: "La Pausa Malbec", region: "Famitina Valley", pairing: "An organic, low-intervention Malbec that puts fruit first. Enjoy it with Chimichurri Beef Skewers, a thoroughly Argentinian combination." },
+            { name: "Goye Malbec", region: "Mendoza", pairing: "Subtle oak, sweet tomato, lavender and caramel. The caramel note meets the seared crust of a Char-Grilled Rib Eye beautifully." },
+            { name: "Familia Falasco Hermandad Malbec", region: "Uco Valley", pairing: "Full and rich, with blackberry, blueberry and black cherry wrapped in violets. A wine with the presence for our Wagyu 14oz Rib Eye." },
+        ]
+    },
+    {
+        title: "South American Reds",
+        intro: "Three Chilean reds that range from soft and juicy to herbal and spicy.",
+        wines: [
+            { name: "Cielo del Sur Merlot", region: "Central Valley, Chile", pairing: "Soft cherry, raspberry and plum. Easy-going and juicy, it is ideal with the 8oz Porterhouse Burger and crispy bacon." },
+            { name: "Santa Alba Pinot Noir Reserve", region: "Central Valley, Chile", pairing: "Elegant, with smoky tannins and dark cherry. Fillet is our leanest cut, and this finer style complements it without overwhelming it. Add Garlic Sautéed Mushrooms on the side." },
+            { name: "Adobe Carmenere", region: "Colchagua Valley, Chile", pairing: "Organic, with dark berries, subtle spice and a herbal hint. That herbal note makes it a smart choice with peppercorn sauce on your steak." },
+        ]
+    },
+    {
+        title: "Rest of the World Reds",
+        intro: "Bold, sunny and spicy: these are wines for smoke and char.",
+        wines: [
+            { name: "Kleindal Pinotage", region: "Robertson, South Africa", pairing: "Plum and wild berries with vanilla, spice and smoke. The smoky side is a natural with our BBQ Spare Ribs or a well-charred rump." },
+            { name: "Ellis Cooper Shiraz", region: "Barossa Valley, Australia", pairing: "Dark plum, blackberry and spicy cedar. Generous enough for the 20oz Prime Rib, served on the bone." },
+            { name: "Cline Cellars Lodi Vineyards Zinfandel", region: "California, USA", pairing: "Black cherry and strawberry with star anise and clove. The sweet spice works wonderfully with Teriyaki Beef Skewers." },
+        ]
+    },
+    {
+        title: "European Reds",
+        intro: "From southern Italy to Saint Julien, these are the classic dinner-table reds, with the structure that marbled beef loves.",
+        wines: [
+            { name: "Bruno Andreu Cabernet Sauvignon", region: "Languedoc, France", pairing: "Liquorice, cedar, tobacco and pepper. A dependable steak wine by the glass, and excellent with a Char-Grilled T-Bone." },
+            { name: "Integro Primitivo", region: "Puglia, Italy", pairing: "Organic, with juicy plums, dark cherries and a grippy yet smooth finish. Good with spicy tomato Penne Arrabiata as well as a juicy rib eye." },
+            { name: "Bodegas Fos Saltaviñas", region: "Rioja Alavesa, Spain", pairing: "Forest fruits, delicate spice and roasted coffee from oak ageing. The coffee note loves the charred edge of a sirloin. Also available in magnum for larger tables." },
+            { name: "Maucoil Côtes du Rhône", region: "Rhône Valley, France", pairing: "Organic, with strawberry Grenache fruit and peppery Syrah spice. Well suited to Chicken Provencal and its southern French flavours." },
+            { name: "Herdade de Esporão Colheita", region: "Alentejo, Portugal", pairing: "Organic, direct and vibrant. Its freshness balances Hampshire Pork Loin with vintage port and fig sauce." },
+            { name: "Terrasses de Tour St Christophe St Emilion Grand Cru", region: "Bordeaux, France", pairing: "Dark blackberry, dry herbs, smoky oak and fine tannins. Choose it for Grilled Lamb Chops with rosemary red wine sauce." },
+            { name: "Real Rubio Gran Reserva", region: "Rioja, Spain", pairing: "Mature and complex, with dried fruit, leather and dates. Let it accompany a sirloin with roasted vegetables, or linger over it with our Cheese Selection." },
+            { name: "Le Volte dell’Ornellaia", region: "Tuscany, Italy", pairing: "A Super Tuscan of red berries, dark cherries and savoury notes. A refined match for Chateaubriand For Two with béarnaise." },
+            { name: "Chateau Duluc de Branaire, Saint Julien", region: "Bordeaux, France", pairing: "Blackberry, cassis, mint, pepper and cigar box. Our pick for the 32oz Porterhouse: structure for the sirloin side, elegance for the fillet." },
+        ]
+    },
+];
+
 /**
  * Blog Component - Standardized Version
  */
 export const blogPosts: BlogPost[] = [
+    {
+        id: 'wine-list-steak-pairings',
+        title: "Our New Wine List: The Perfect Pairing for Every Steak",
+        excerpt: "Meet every wine on our December 2026 list, and discover which Porterhouse steak or dish each one complements best.",
+        date: "December 16, 2026",
+        author: "The Porterhouse Team",
+        image: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=2070&auto=format&fit=crop",
+        category: "Wine & Spirits",
+        readTime: "5 min read",
+        content: (
+            <>
+                <p>Our new wine list has arrived, with bottles from Hampshire to Mendoza and five different Malbecs. Here is every wine on it, along with the steak or dish we would choose to go with each one.</p>
+                <p>A simple rule to start: the richer the cut, the bolder the wine. Marbled steaks such as rib eye welcome firm tannins and dark fruit, while lean fillet shines with something more elegant.</p>
+                {winePairings.map((section) => (
+                    <div key={section.title}>
+                        <h3 className="text-3xl font-serif text-white mt-16 mb-4">{section.title}</h3>
+                        <p>{section.intro}</p>
+                        <ul className="space-y-4 mt-8">
+                            {section.wines.map((wine) => (
+                                <li key={wine.name} className="border-l-2 border-gold-dark pl-6 transition-all hover:bg-zinc-900/40 py-3">
+                                    <strong className="text-white block text-xl font-serif">{wine.name}</strong>
+                                    <span className="text-gold text-xs uppercase tracking-widest">{wine.region}</span>
+                                    <p className="mt-2 text-zinc-400 font-light">{wine.pairing}</p>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+                <p className="mt-16">Not sure which to choose? Tell us how you like your steak and our team will happily help. All wines sold by the glass are also available in 125ml on request.</p>
+                <p><a href="porterhouse-wine-list-december-2026.pdf" download="Porterhouse-Wine-List-December-2026.pdf" className="text-gold underline hover:text-white transition-colors">Download the full wine list (PDF)</a></p>
+            </>
+        )
+    },
     {
         id: 'perfect-sear',
         title: "The Art of the Perfect Sear: Tips from Our Master Chef",
@@ -57,43 +170,6 @@ export const blogPosts: BlogPost[] = [
                 <p>Grass-fed beef isn't just a trend; it's a return to traditional excellence. Cattle raised on natural pasture develop a more complex flavor profile—earthy, nutty, and deeply satisfying—compared to grain-fed alternatives. Furthermore, the health benefits are significant, with higher levels of Omega-3 fatty acids and Vitamin E.</p>
                 <h3 className="text-2xl font-serif text-white mt-8 mb-4">Local Partnerships</h3>
                 <p>We work exclusively with three select farms within a 30-mile radius of Winchester. This close proximity allows us to monitor every stage of the rearing process and ensures that our environmental footprint is kept to an absolute minimum.</p>
-            </>
-        )
-    },
-    {
-        id: 'wine-pairing',
-        title: "Top 5 Red Wines to Pair with a Porterhouse Steak",
-        excerpt: "Elevate your dining experience with our sommelier’s top recommendations for the perfect steak and wine combination.",
-        date: "January 08, 2026",
-        author: "Head Sommelier",
-        image: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=2070&auto=format&fit=crop",
-        category: "Wine & Spirits",
-        readTime: "4 min read",
-        content: (
-            <>
-                <p>A great steak deserves an equally great companion. Our cellar is curated to offer the perfect backbone to our premium Hampshire beef. Here are our sommelier's top five picks from our actual wine list.</p>
-                <ul className="space-y-6 mt-12">
-                    <li className="border-l-2 border-gold-dark pl-6 group/wine transition-all hover:bg-zinc-900/40 py-4">
-                        <strong className="text-white block text-2xl font-serif">1. Rutini Altamira Single (Malbec, Argentina)</strong>
-                        <p className="mt-2 text-zinc-400 font-light">The ultimate luxury pairing. This Mendoza icon brings immense structure and dark velvet fruits that stand up to our Wagyu Rib Eye with effortless grace.</p>
-                    </li>
-                    <li className="border-l-2 border-gold-dark pl-6 group/wine transition-all hover:bg-zinc-900/40 py-4">
-                        <strong className="text-white block text-2xl font-serif">2. Saint Julien 2016 (Bordeaux, France)</strong>
-                        <p className="mt-2 text-zinc-400 font-light">A powerhouse from the left bank. Its firm tannins and graphite notes are the classic choice for a 32oz Porterhouse, cutting through the richness with surgical precision.</p>
-                    </li>
-                    <li className="border-l-2 border-gold-dark pl-6 group/wine transition-all hover:bg-zinc-900/40 py-4">
-                        <strong className="text-white block text-2xl font-serif">3. Cruz Alta Grand Reserve (Malbec, Argentina)</strong>
-                        <p className="mt-2 text-zinc-400 font-light">A sommelier favorite. Deeply concentrated with hints of vanilla and tobacco, it provides a warm, smoky embrace for our 28-day aged Rib Eye.</p>
-                    </li>
-                    <li className="border-l-2 border-gold-dark pl-6 group/wine transition-all hover:bg-zinc-900/40 py-4">
-                        <strong className="text-white block text-2xl font-serif">4. Lacrimus 5 Tempranillo (Rioja, Spain)</strong>
-                        <p className="mt-2 text-zinc-400 font-light">For those who enjoy a brighter profile. The vibrant cherry notes and subtle oak of this Rioja beautifully highlight the natural sweetness of our pasture-raised Sirloin.</p>
-                    </li>
-                    <li className="border-l-2 border-gold-dark pl-6 group/wine transition-all hover:bg-zinc-900/40 py-4">
-                        <strong className="text-white block text-2xl font-serif">5. Tenuta Cappallotto (Piedmont, Italy)</strong>
-                        <p className="mt-2 text-zinc-400 font-light">Elegance in a glass. This Nebbiolo’s refined tannins and rose-petal aromatics are a delicate but sure-footed match for our lean, buttery Tenderloin fillet.</p>
-                    </li>
-                </ul>
             </>
         )
     }
