@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { Utensils, Wine, Clock, Beef, Beer, Coffee, IceCream, ChefHat, Info as InfoIcon, X, Check, Star } from 'lucide-react';
+import { Utensils, Wine, Clock, Beef, Beer, Coffee, IceCream, ChefHat, Download, Info as InfoIcon, X, Check, Star } from 'lucide-react';
 
 interface MenuItem {
   name: string;
@@ -8,6 +8,8 @@ interface MenuItem {
   desc?: string;
   gf?: boolean;
   v?: boolean;
+  organic?: boolean;
+  sustainable?: boolean;
   notes?: string;
   details?: string;
   cookingOptions?: string[];
@@ -291,11 +293,66 @@ const Menu: React.FC<MenuProps> = ({ onBookClick }) => {
     ]
   };
 
-  const drinksMenu = {
+  const wineMenu = {
     sparkling: [
-      { name: "La Tordera Saomi Prosecco", price: "30", notes: "Veneto, Italy | 125ml: £7.1" },
-      { name: "La Tordera Tor Se Prosecco Rosé", price: "30", notes: "Veneto, Italy | 125ml: £7.1" },
+      { name: "La Fornarina Valdobbiadene Prosecco DOCG", price: "33", notes: "Veneto, Italy | 125ml: £7.2", desc: "Elegant, fresh and restrained with citrus, pear and nuts; dry and subtle with fine bubbles." },
+      { name: "La Fornarina Prosecco Rosé", price: "33", notes: "Veneto, Italy | 125ml: £7.2", desc: "Aromas of bright citrus, white flowers, and perfumes of strawberries and cherries." },
     ],
+    champagne: [
+      { name: "Baron Albert L’Universelle Champagne", price: "49", notes: "France", desc: "Bright, light and very fresh, this is an easy drinking ‘aperitif’ champagne with a very good finish." },
+      { name: "Exton Park Reserve Blend Brut", price: "69", notes: "Hampshire, England", desc: "Savoury notes of brioche & baked apple, with a mineral freshness from local vineyards." },
+      { name: "Bollinger Special Cuvée Champagne", price: "85", notes: "France", desc: "Structure, length and vivacity; bubbles like velvet; pear, brioche and spicy aromas." },
+      { name: "Laurent-Perrier Cuvée Rosé Champagne", price: "115", notes: "France", desc: "Richest and most subtle expression of Pinot Noir, characterised by its ripe red fruit aromas." },
+    ],
+    frenchWhites: [
+      { name: "Bruno Andreu Viognier", price: "35", notes: "Languedoc", desc: "Apricot, and bright citrus, leads onto a lively palate brimming with vibrant tropical fruits." },
+      { name: "Domaine La Barbotaine Sancerre", price: "51", notes: "Loire", desc: "Brilliant reflections full of finesse and complexity with delicate minerality." },
+      { name: "Denis Race Chablis", price: "55", notes: "Burgundy", desc: "Zesty lemon, honeyed apple, and wet stone with a clean flinty minerality to savour.", sustainable: true },
+    ],
+    worldWhites: [
+      { name: "Vivolo di Sasso Pinot Grigio", price: "29", notes: "Veneto, Italy | 175ml: £7.4", desc: "Stone fruit characters and hints of white flowers are abundant." },
+      { name: "Santa Alba Chardonnay", price: "33", notes: "Curico, Chile | 175ml: £8.3", desc: "Stone fruit, peach and floral notes; round with a pure expression of orchard fruits." },
+      { name: "Pluma Alvarinho", price: "35", notes: "Vinho Verde, Portugal", desc: "Peach, nectarine and apricot alongside quince and brisk, lemony zestiness." },
+      { name: "Neptune Point Sauvignon Blanc", price: "37", notes: "Marlborough, New Zealand | 175ml: £8.9", desc: "Elegant, restrained style with notes of bell pepper, herbs, lemons and asparagus." },
+    ],
+    rose: [
+      { name: "Crazy Tropez", price: "31", notes: "Méditerranée, France | 175ml: £7.9", desc: "Crushed bramble fruit and cranberries; lively with a hint of sweetness." },
+      { name: "Minuty Prestige Rosé", price: "48", notes: "Provence, France", desc: "White peach, pink grapefruit, and white flowers, unfolding into a silky, balanced palate." },
+    ],
+    argentinianReds: [
+      { name: "Despacito Malbec", price: "35", notes: "Mendoza", desc: "Unoaked bright red with fresh aromas of plums and blackberries and a hint of spice." },
+      { name: "Los Haroldos Chacabuco Malbec", price: "37", notes: "Mendoza | 175ml: £8.9", desc: "Plum, damson and black cherry with soft texture and warm spice." },
+      { name: "La Pausa Malbec", price: "39", notes: "Famitina Valley", desc: "A moment to reflect and remember what is important; low-intervention organic malbec.", organic: true },
+      { name: "Goye Malbec", price: "45", notes: "Mendoza", desc: "Complex with subtle oak integration, notes of sweet tomato, lavender and caramel." },
+      { name: "Familia Falasco Hermandad Malbec", price: "75", notes: "Uco Valley", desc: "Full & rich deliciously ripe blackberries, blueberries and black cherry veiled in violet aromas." },
+    ],
+    southAmericanReds: [
+      { name: "Cielo del Sur Merlot", price: "29", notes: "Central Valley, Chile | 175ml: £7.4", desc: "Cherries, raspberries and plums that lead to a palate of fresh and soft juicy flavours." },
+      { name: "Santa Alba Pinot Noir Reserve", price: "36", notes: "Central Valley, Chile", desc: "Elegant and fine with smoky tannins, dark cherries covered in chocolate and vanilla.", sustainable: true },
+      { name: "Adobe Carmenere", price: "39", notes: "Colchagua Valley, Chile", desc: "Dark berry and red fruit flavours, subtle spice, a hint of herbal character.", organic: true },
+    ],
+    worldReds: [
+      { name: "Kleindal Pinotage", price: "30", notes: "Robertson, South Africa", desc: "Plum, wild berries, and dark fruit, paired with hints of vanilla, spice and smoke." },
+      { name: "Ellis Cooper Shiraz", price: "38", notes: "Barossa Valley, Australia", desc: "Dark plums, blackberry fruits, and spicy cedar, complemented by hints of sweet spice.", sustainable: true },
+      { name: "Cline Cellars Lodi Vineyards Zinfandel", price: "48", notes: "California, USA", desc: "Black cherry and strawberry with dark spicy notes of star anise and clove." },
+    ],
+    europeanReds: [
+      { name: "Bruno Andreu Cabernet Sauvignon", price: "33", notes: "Languedoc, France | 175ml: £8.3", desc: "Liquorice aromas with complex bouquet of cedar, tobacco, soft spices and pepper notes." },
+      { name: "Integro Primitivo", price: "37", notes: "Puglia, Italy", desc: "Spicy and juicy plums, ripe dark cherries and warm spice; grippy, yet smooth.", organic: true },
+      { name: "Bodegas Fos Saltaviñas", price: "39", notes: "Rioja Alavesa, Spain | 175ml: £9.5", desc: "Forest fruits, floral notes and a hint of delicate spice and roasted coffee from oak ageing." },
+      { name: "Maucoil Côtes du Rhône", price: "45", notes: "Rhône Valley, France", desc: "Classic strawberry grenache fruit matched with syrah's tell tale peppery spice.", organic: true },
+      { name: "Herdade de Esporão Colheita", price: "49", notes: "Alentejo, Portugal", desc: "Direct, fresh and vibrant wine using local varietals in harmony with nature.", organic: true },
+      { name: "Terrasses de Tour St Christophe St Emilion Grand Cru", price: "55", notes: "Bordeaux, France", desc: "Dark blackberries, cherries, and elegant dry herbs with smoky oak and fine tannins." },
+      { name: "Real Rubio Gran Reserva", price: "68", notes: "Rioja, Spain", desc: "Tertiary aromas, complex bouquet with dried fruit and leather, dates and dried apricots.", sustainable: true },
+      { name: "Le Volte dell’Ornellaia", price: "80", notes: "Tuscany, Italy", desc: "Super Tuscan delivers vibrant aromas of red berries and dark cherries and savoury notes." },
+      { name: "Chateau Duluc de Branaire, Saint Julien", price: "85", notes: "Bordeaux, France", desc: "Blackberry, cassis, plum, red cherry alongside spice, subtle mint, pepper and cigar box." },
+    ],
+    magnum: [
+      { name: "Bodegas Fos Saltaviñas", price: "78", notes: "Rioja Alavesa, Spain | Magnum", desc: "Forest fruits, floral notes and a hint of delicate spice and roasted coffee from oak ageing." },
+    ],
+  };
+
+  const drinksMenu = {
     beer: [
       { name: "Peroni / Asahi", price: "4.3", notes: "330ml" },
       { name: "Peroni 0.0 (Alcohol Free)", price: "3.5", notes: "330ml" },
@@ -364,6 +421,8 @@ const Menu: React.FC<MenuProps> = ({ onBookClick }) => {
               <span className="ml-2 inline-flex gap-1">
                 {item.gf && <span className="text-[9px] border border-zinc-700 px-1 text-white font-bold">GF</span>}
                 {item.v && <span className="text-[9px] border border-green-900/50 px-1 text-green-700 font-normal">V</span>}
+                {item.organic && <span className="text-[9px] border border-green-700/60 px-1 text-green-500 font-bold">Organic</span>}
+                {item.sustainable && <span className="text-[9px] border border-gold-dark/60 px-1 text-gold font-bold">Sustainable</span>}
               </span>
               <div className="ml-4 transition-all duration-300 bg-amber-900/10 group-hover:bg-amber-600/20 p-2 rounded-full border border-amber-600/0 group-hover:border-amber-600/30">
                 <InfoIcon size={20} className="text-amber-600 group-hover:text-amber-500 transition-colors shadow-[0_0_10px_rgba(217,119,6,0.2)]" />
@@ -398,6 +457,30 @@ const Menu: React.FC<MenuProps> = ({ onBookClick }) => {
       </div>
       <p className="text-[10px] text-zinc-500 italic mt-6 text-center">Steak weights are approximate uncooked weights.</p>
     </div>
+  );
+
+  const drinkLabels: Record<string, string> = {
+    sparkling: 'Sparkling & Champagne',
+    whiteWine: 'White Wine',
+    roseWine: 'Rosé Wine',
+    redWine: 'Red Wine',
+    sweetFortified: 'Sweet Wine',
+    softDrinks: 'Soft Drinks'
+  };
+
+  const WineSection = ({ title, items }: { title: string, items: MenuItem[] }) => (
+    <div>
+      <SectionHeader title={title} icon={categoryIcons.drinks} />
+      <MenuGrid items={items} />
+    </div>
+  );
+
+  const WineNote = () => (
+    <p className="text-[10px] text-zinc-400 italic text-center leading-relaxed">
+      Wine prices are per bottle unless stated. All wines are between 11 and 15% ABV and contain sulphites.
+      <br />
+      For other allergen details and precise ABV please refer to bottle.
+    </p>
   );
 
   const categoryIcons: Record<string, React.ReactNode> = {
@@ -502,14 +585,14 @@ const Menu: React.FC<MenuProps> = ({ onBookClick }) => {
               {cat}
             </button>
           ))}
-          {activeTab === 'drinks' && ['sparkling', 'beer', 'sweetFortified', 'liqueurs', 'digestifs', 'spirits', 'softDrinks', 'coffee'].map(cat => (
+          {activeTab === 'drinks' && ['sparkling', 'whiteWine', 'roseWine', 'redWine', 'beer', 'sweetFortified', 'liqueurs', 'digestifs', 'spirits', 'softDrinks', 'coffee'].map(cat => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
               className={`text-[11px] uppercase tracking-[0.3em] font-bold transition-all ${activeCategory === cat ? 'text-gold scale-110' : 'text-zinc-600 hover:text-zinc-400'
                 }`}
             >
-              {cat === 'sweetFortified' ? 'Sweet Wine' : cat === 'softDrinks' ? 'Soft Drinks' : cat}
+              {drinkLabels[cat] ?? cat}
             </button>
           ))}
         </div>
@@ -659,10 +742,44 @@ const Menu: React.FC<MenuProps> = ({ onBookClick }) => {
 
           {activeTab === 'drinks' && (
             <div className="animate-fadeIn">
+              <div className="flex justify-center mb-16">
+                <a
+                  href="porterhouse-wine-list-december-2026.pdf"
+                  download="Porterhouse-Wine-List-December-2026.pdf"
+                  className="inline-flex items-center space-x-3 px-10 py-4 border border-gold-dark text-gold hover:bg-gold-dark hover:text-white text-[10px] font-black uppercase tracking-[0.3em] transition-all"
+                >
+                  <Download size={14} />
+                  <span>Download Wine List (PDF)</span>
+                </a>
+              </div>
               {activeCategory === 'sparkling' && (
-                <div>
-                  <SectionHeader title="Sparkling Wine" icon={categoryIcons.drinks} />
-                  <MenuGrid items={drinksMenu.sparkling} />
+                <div className="space-y-20">
+                  <WineSection title="Sparkling Wine" items={wineMenu.sparkling} />
+                  <WineSection title="Champagne" items={wineMenu.champagne} />
+                  <WineNote />
+                </div>
+              )}
+              {activeCategory === 'whiteWine' && (
+                <div className="space-y-20">
+                  <WineSection title="French Whites" items={wineMenu.frenchWhites} />
+                  <WineSection title="Rest of the World Whites" items={wineMenu.worldWhites} />
+                  <WineNote />
+                </div>
+              )}
+              {activeCategory === 'roseWine' && (
+                <div className="space-y-20">
+                  <WineSection title="Rosé Wine" items={wineMenu.rose} />
+                  <WineNote />
+                </div>
+              )}
+              {activeCategory === 'redWine' && (
+                <div className="space-y-20">
+                  <WineSection title="Argentinian Reds" items={wineMenu.argentinianReds} />
+                  <WineSection title="South American Reds" items={wineMenu.southAmericanReds} />
+                  <WineSection title="Rest of World Reds" items={wineMenu.worldReds} />
+                  <WineSection title="European Reds" items={wineMenu.europeanReds} />
+                  <WineSection title="Large Format - Magnum" items={wineMenu.magnum} />
+                  <WineNote />
                 </div>
               )}
               {activeCategory === 'beer' && (
@@ -767,6 +884,8 @@ const Menu: React.FC<MenuProps> = ({ onBookClick }) => {
                     <div className="flex gap-2">
                       {selectedItem.gf && <span className="text-[10px] border border-zinc-700 px-2 py-0.5 text-zinc-400 font-bold uppercase tracking-widest">Gluten Free</span>}
                       {selectedItem.v && <span className="text-[10px] border border-green-900/50 px-2 py-0.5 text-green-700 font-bold uppercase tracking-widest">Vegetarian</span>}
+                      {selectedItem.organic && <span className="text-[10px] border border-green-700/60 px-2 py-0.5 text-green-500 font-bold uppercase tracking-widest">Organic</span>}
+                      {selectedItem.sustainable && <span className="text-[10px] border border-gold-dark/60 px-2 py-0.5 text-gold font-bold uppercase tracking-widest">Sustainable</span>}
                     </div>
                   </div>
                 </div>
